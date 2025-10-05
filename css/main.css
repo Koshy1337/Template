@@ -1,0 +1,14 @@
+/* --- Base Styles for All Screen Sizes (Mobile-First) --- */
+
+body {
+  /* This is the new, semi-transparent black overlay */
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                    /* Your existing gradient */
+                    linear-gradient(to top right, #3B060A, #8A0000, #C83F12, #FFF287);
+  
+  min-height: 100vh;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  z-index: 1;
+}
+

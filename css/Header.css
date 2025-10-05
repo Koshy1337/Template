@@ -1,0 +1,142 @@
+.headtext {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 2rem;
+    text-align: center;
+    color: #F0F0F0;
+    padding-top: 20px;
+    z-index: 100;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: flex-end; /* Pushes hamburger button to the right */
+    padding: 10px;
+    position: relative;
+    background-color: rgba(60, 6, 10, 0.5); /* A translucent deep red */
+    z-index: 500;
+}
+
+/* Navigation menu is hidden by default on mobile */
+nav {
+    display: none; 
+    position: absolute;
+    top: 60px;
+    right: 10px;
+    background-color: #3B060A;
+    border-radius: 5px;
+    padding: 10px;
+    z-index: 1000;
+}
+
+/* This class is added by JavaScript to show the menu on mobile */
+nav.active {
+    display: block;
+}
+
+nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex; /* Always a flex container */
+    flex-direction: column; /* Stacks links vertically for mobile */
+    
+}
+
+nav ul li a {
+  padding: 10px; /* Reduced vertical padding for mobile */
+  display: block;
+  text-decoration: none;
+  color: #F0F0F0;
+  transition: color 0.3s ease;
+  font-size: 1.2rem; /* Slightly larger font for mobile */
+}
+
+/* Hover effect for the links */
+nav ul li a:hover {
+  color: #F2E03F;
+}
+
+/* Hamburger icon styles */
+.hamburger {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex; /* Use flexbox to stack the bars */
+    flex-direction: column;
+    justify-content: space-around;
+    height: 25px; /* Adjust size as needed */
+    width: 30px;
+    z-index: 500;
+    padding: 0;
+}
+
+.bar {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: #F0F0F0;
+    border-radius: 10px;
+    transition: all 0.3s linear;
+}
+
+.content-text {
+    color: #F0F0F0;
+    text-align: center;
+    padding: 20px;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+#particle-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    z-index: 2; /* Place it behind all other content */
+    pointer-events: none; /* Allows clicks to pass through to elements below */
+    filter: blur(2px); /* Apply the blur effect directly to the canvas */
+}
+
+/* Ensure your main content is on top of the canvas */
+main {
+    position: relative;
+    z-index: 9999; /* A higher z-index to appear on top of the canvas */
+}
+
+
+/* --- Media Query for Larger Screens (Desktop) --- */
+@media (min-width: 768px) {
+  /* Hides the hamburger icon on desktop */
+  .hamburger {
+      display: none; 
+  }
+
+  .nav-container {
+      justify-content: center;
+  }
+  
+  /* Makes the navigation menu visible and static on desktop */
+  nav {
+      display: block; 
+      position: static;
+      padding: 0; 
+      background-color: rgba(60, 6, 10, 0.5); /* A translucent deep red */
+  }
+  
+  /* Arranges the list items horizontally for desktops */
+  nav ul {
+    flex-direction: row; 
+  }
+
+  nav ul li a {
+    padding: 15px; /* Adjust spacing for desktop */
+    font-size: 1rem;
+  }
+
+  .content-text {
+    font-size: 1.1rem;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+}
